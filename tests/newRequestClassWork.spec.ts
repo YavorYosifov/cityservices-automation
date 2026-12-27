@@ -41,6 +41,7 @@ test('test', async ({ page }) => {
     resolve(__dirname, 'Screenshot 2026-11-09 101252.png'),
   );
   await page.getByTestId('cs-new-request-wizard-next').click();
+  
   await expect(page.getByText('Basic InformationRequest')).toBeVisible();
  // await expect (page.getByText('GPS Coordinates: 42.698211,')).toBeVisible();
   await page.locator('div').filter({ hasText: /^\+− Leaflet \| © OpenStreetMap contributors$/ }).nth(4).click();
@@ -50,8 +51,6 @@ test('test', async ({ page }) => {
   await expect(page.getByText('Location DetailsAddress: Bul')).toBeVisible();
   await expect(page.locator('.MuiGrid-root.MuiGrid-item').first()).toBeVisible();
   await page.getByText('Request Title: Broken bench').click();
-  await page.getByText('Category: Parks & Recreation').click();
-  await page.getByText('Category: Parks & Recreation').click();
   await expect(page.getByText('Request Title: Broken bench')).toBeVisible();
   await expect(page.getByText('Category: Parks & Recreation')).toBeVisible();
   await page.getByText('Priority: HIGH').click();
